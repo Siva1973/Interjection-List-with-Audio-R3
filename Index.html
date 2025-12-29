@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Interjections in English (Meaning • Sentence • Audio) - 4 per page</title>
+<style>
+  :root{
+    --bg:#f4f8ff; --card:#ffffff; --border:#d6e2ff; --text:#102a43;
+    --muted:#52606d; --btn:#1a73e8; --btn2:#0b5bd3; --shadow:0 8px 22px rgba(16,42,67,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--text)}
+  header{padding:14px 12px 8px; text-align:center}
+  h1{margin:0; font-size:clamp(18px,3.5vw,26px)}
+  .sub{margin:6px 0 0; color:var(--muted); font-size:clamp(12px,2.4vw,14px)}
+  .wrap{max-width:1080px; margin:0 auto; padding:10px 12px 18px}
+
+  .topbar{
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap; align-items:center;
+    padding:8px 0 2px;
+  }
+  select, button{
+    font-size:16px; border-radius:12px; border:1px solid var(--border);
+    padding:10px 12px; background:#fff;
+  }
+  button{
+    cursor:pointer; border:none; background:var(--btn); color:#fff; box-shadow:var(--shadow);
+  }
+  button:hover{background:var(--btn2)}
+  button:disabled{opacity:.5; cursor:not-allowed}
+
+  .pageinfo{margin:8px 0 10px; text-align:center; font-weight:800}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:12px;
+  }
+  @media (max-width:720px){ .grid{grid-template-columns:1fr} }
+
+  .card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:12px; box-shadow:var(--shadow); min-height:180px;
+  }
+
+  .headRow{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .word{
+    font-size:clamp(18px,3.2vw,24px);
+    font-weight:900; letter-spacing:.2px;
+  }
+  .chip{
+    font-size:12px; color:var(--muted);
+    background:#eef4ff; border:1px solid var(--border);
+    padding:4px 10px; border-radius:999px; white-space:nowrap;
+  }
+
+  .meaning{margin:8px 0 6px; color:#243b53; font-size:15px; line-height:1.35}
+  .example{margin:0; color:#334e68; font-size:15px; line-height:1.35}
+
+  /* Optional emoji "image" */
+  .emoji{
+    font-size:34px; line-height:1; margin-top:8px;
+    background:#f7fbff; border:1px dashed var(--border);
+    width:56px; height:56px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .audioRow{margin-top:10px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .playBtn{
+    background:#14a44d; border:none; color:#fff; padding:10px 12px; border-radius:12px;
+    cursor:pointer; font-weight:800;
+  }
+  .playBtn:hover{filter:brightness(.96)}
+  .stopBtn{
+    background:#dc3545; border:none; color:#fff; padding:10px 12px; border-radius:12px;
+    cursor:pointer; font-weight:800;
+  }
+  .hint{color:var(--muted); font-size:12px}
+
+  footer{padding:10px 0 0; text-align:center; color:var(--muted); font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Interjections in English</h1>
+  <div class="sub">Meaning • Sentence • Pronunciation (Play button) • 4 per page</div>
+</header>
+
+<div class="wrap">
+  <div class="topbar">
+    <button id="prevBtn">◀ Previous</button>
+    <button id="nextBtn">Next ▶</button>
+    <select id="pageSelect" title="Jump to page"></select>
+  </div>
+
+  <div class="pageinfo" id="pageInfo">Page 1 / 1</div>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    Tip: If audio doesn’t speak, click any Play button once (some browsers require user interaction).
+  </footer>
+</div>
+
+<script>
+/* ========= AUDIO (Web Speech API) ========= */
+function speak(text){
+  try{
+    stopSpeech();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.95;
+    u.pitch = 1.0;
+    speechSynthesis.speak(u);
+  }catch(e){
+    alert("Speech is not supported in this browser.");
+  }
+}
+function stopSpeech(){
+  try{
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+  }catch(e){}
+}
+
+/* ========= DATA (Interjections) =========
+   NOTE: There is no single official "all interjections" list.
+   This is a large practical list of common English interjections used in speech & writing.
+   Images: Provided as emojis (works offline). If you don’t want emojis, remove the emoji field and emoji box.
+*/
+const items = [
+  {w:"Ah!",    e:"😌", m:"used to show realization, relief, or mild surprise", s:"Ah! Now I understand the rule."},
+  {w:"Aha!",   e:"💡", m:"used to show sudden understanding or discovery", s:"Aha! I found the mistake."},
+  {w:"Aww!",   e:"🥹", m:"used to show affection, sympathy, or something cute", s:"Aww! That puppy is adorable."},
+  {w:"Aw!",    e:"😕", m:"used to show disappointment or mild annoyance", s:"Aw! I missed the bus."},
+  {w:"Alas!",  e:"😔", m:"used to show sadness or regret", s:"Alas! The old tree fell down."},
+  {w:"All right!", e:"👍", m:"used to agree or accept", s:"All right! Let’s start now."},
+
+  {w:"Bam!",   e:"💥", m:"used to show a sudden impact or result", s:"Bam! The door shut loudly."},
+  {w:"Bingo!", e:"🎯", m:"used to show success or correct answer", s:"Bingo! That’s the right option."},
+  {w:"Bravo!", e:"👏", m:"used to praise someone", s:"Bravo! You spoke confidently."},
+  {w:"Brr!",   e:"🥶", m:"used to show cold", s:"Brr! It’s freezing today."},
+  {w:"Bah!",   e:"🙄", m:"used to show disgust or disagreement", s:"Bah! That’s nonsense."},
+  {w:"Boom!",  e:"💣", m:"used to show explosion or sudden event", s:"Boom! The fireworks began."},
+
+  {w:"Cheers!", e:"🥂", m:"used as a friendly goodbye or thank-you", s:"Cheers! See you tomorrow."},
+  {w:"Chh!",    e:"🤫", m:"used to ask for silence", s:"Chh! The baby is sleeping."},
+  {w:"Darn!",   e:"😖", m:"used to show mild anger or frustration", s:"Darn! I forgot my notebook."},
+  {w:"Dang!",   e:"😤", m:"used to show surprise or frustration", s:"Dang! That was close."},
+  {w:"Dear me!", e:"😲", m:"used to show surprise", s:"Dear me! What a big crowd!"},
+  {w:"Duh!",     e:"😑", m:"used to show something is obvious", s:"Duh! Of course it’s correct."},
+
+  {w:"Eh?",     e:"🤔", m:"used to ask for repetition or express doubt", s:"Eh? Can you say that again?"},
+  {w:"Eek!",    e:"😱", m:"used to show fear or shock", s:"Eek! A spider on the wall!"},
+  {w:"Er…",     e:"😅", m:"used when hesitating", s:"Er… I’m not sure about that."},
+  {w:"Excellent!", e:"🌟", m:"used to praise", s:"Excellent! Your pronunciation is clear."},
+
+  {w:"Fabulous!", e:"✨", m:"used to show approval", s:"Fabulous! The design looks great."},
+  {w:"Farewell!", e:"👋", m:"used to say goodbye formally", s:"Farewell! Have a safe journey."},
+  {w:"Gosh!",   e:"😮", m:"used to show surprise", s:"Gosh! That’s a huge building."},
+  {w:"Good grief!", e:"😩", m:"used to show annoyance or surprise", s:"Good grief! Not again!"},
+  {w:"Great!",  e:"😀", m:"used to show approval (or sometimes sarcasm)", s:"Great! We finished early."},
+  {w:"Gee!",    e:"😯", m:"used to show surprise", s:"Gee! I didn’t expect that."},
+
+  {w:"Ha!",     e:"😄", m:"used to show laughter or triumph", s:"Ha! I solved it first."},
+  {w:"Haha!",   e:"😂", m:"used to show laughter", s:"Haha! That joke was funny."},
+  {w:"Hah!",    e:"😏", m:"used to show doubt or mild contempt", s:"Hah! I knew it wouldn’t work."},
+  {w:"Hey!",    e:"🙋", m:"used to get attention", s:"Hey! Listen to this example."},
+  {w:"Hi!",     e:"👋", m:"used for greeting", s:"Hi! How are you today?"},
+  {w:"Hooray!", e:"🎉", m:"used to show joy or celebration", s:"Hooray! We won the match."},
+  {w:"Hurrah!", e:"🥳", m:"used to celebrate", s:"Hurrah! Exams " + "are over."},
+  {w:"Hmm...",  e:"🤨", m:"used to show thinking or doubt", s:"Hmm... I need to check that rule."},
+  {w:"Huh?",    e:"❓", m:"used to show confusion", s:"Huh? I don’t understand."},
+  {w:"Hush!",   e:"🤫", m:"used to ask for silence", s:"Hush! The teacher is coming."},
+  {w:"Holy cow!", e:"😳", m:"used to show strong surprise", s:"Holy cow! That’s incredible."},
+
+  {w:"Ick!",    e:"🤢", m:"used to show disgust", s:"Ick! This tastes terrible."},
+  {w:"Indeed!", e:"✅", m:"used to agree strongly", s:"Indeed! Practice makes perfect."},
+  {w:"Jeez!",   e:"😵", m:"used to show annoyance or surprise", s:"Jeez! That was loud."},
+  {w:"Kudos!",  e:"🏅", m:"used to praise/credit", s:"Kudos! Your essay is excellent."},
+
+  {w:"Look!",   e:"👀", m:"used to draw attention", s:"Look! The answer is here."},
+  {w:"Lovely!", e:"🌸", m:"used to show pleasure/approval", s:"Lovely! Your handwriting is neat."},
+
+  {w:"Nah!",    e:"🙅", m:"used to say no casually", s:"Nah! I don’t think so."},
+  {w:"No way!", e:"🚫", m:"used to show strong refusal/surprise", s:"No way! That’s impossible."},
+  {w:"Now then!", e:"🧭", m:"used to move on or begin", s:"Now then! Let’s start the lesson."},
+
+  {w:"Oh!",     e:"😮", m:"used to show surprise or understanding", s:"Oh! I see what you mean."},
+  {w:"Oh no!",  e:"😟", m:"used to show worry or disappointment", s:"Oh no! I lost my pen."},
+  {w:"Oh dear!", e:"😧", m:"used to show concern/sympathy", s:"Oh dear! Are you okay?"},
+  {w:"Oh my!",  e:"😲", m:"used to show surprise", s:"Oh my! That’s a big mistake."},
+  {w:"Okay!",   e:"👌", m:"used to agree/accept", s:"Okay! I will try again."},
+  {w:"Oops!",   e:"🙈", m:"used to show a small mistake", s:"Oops! I wrote the wrong word."},
+  {w:"Ouch!",   e:"😖", m:"used to show pain", s:"Ouch! That hurts."},
+  {w:"Ow!",     e:"😣", m:"used to show pain", s:"Ow! I hit my toe."},
+  {w:"Oh wow!", e:"🤩", m:"used to show amazement", s:"Oh wow! Your drawing is amazing."},
+
+  {w:"Phew!",   e:"😮‍💨", m:"used to show relief after stress", s:"Phew! The test is finished."},
+  {w:"Please!", e:"🙏", m:"used to request or plead", s:"Please! Explain it once more."},
+  {w:"Poof!",   e:"💨", m:"used to show something vanished quickly", s:"Poof! The smoke disappeared."},
+  {w:"Psst!",   e:"🫢", m:"used to get someone’s attention quietly", s:"Psst! Come here."},
+
+  {w:"Quiet!",  e:"🤫", m:"used to demand silence", s:"Quiet! The class is going on."},
+  {w:"Rats!",   e:"😤", m:"used to show annoyance", s:"Rats! I forgot my homework."},
+  {w:"Right!",  e:"✅", m:"used to show agreement or understanding", s:"Right! I will correct it."},
+
+  {w:"Shh!",    e:"🤫", m:"used to ask for silence", s:"Shh! Don’t talk now."},
+  {w:"Shoot!",  e:"😬", m:"used to show mild disappointment", s:"Shoot! I left my book at home."},
+  {w:"So!",     e:"🗣️", m:"used to start speaking or conclude", s:"So, let’s begin with examples."},
+  {w:"Stop!",   e:"🛑", m:"used to command to stop", s:"Stop! Don’t run inside."},
+  {w:"Super!",  e:"🌟", m:"used to praise", s:"Super! You answered correctly."},
+
+  {w:"Ta-da!",  e:"🎁", m:"used to present something", s:"Ta-da! Here is the final answer."},
+  {w:"Thanks!", e:"🙏", m:"used to express gratitude", s:"Thanks! That helped me."},
+  {w:"There!",  e:"👉", m:"used to point out", s:"There! The error is here."},
+  {w:"Tsk!",    e:"😒", m:"used to show disapproval", s:"Tsk! You should be careful."},
+
+  {w:"Uh!",     e:"😅", m:"used when hesitating or unsure", s:"Uh! I need a minute."},
+  {w:"Uh-oh!",  e:"😬", m:"used to show trouble may happen", s:"Uh-oh! I think we’re late."},
+  {w:"Ugh!",    e:"🤮", m:"used to show disgust or frustration", s:"Ugh! This is so messy."},
+  {w:"Um…",     e:"🤔", m:"used when thinking/hesitating", s:"Um… can you explain again?"},
+  {w:"Unbelievable!", e:"😱", m:"used to show strong surprise", s:"Unbelievable! You did it in one try."},
+
+  {w:"Wahoo!",  e:"🎊", m:"used to show excitement", s:"Wahoo! We are going on a trip."},
+  {w:"Well!",   e:"🙂", m:"used to introduce a response", s:"Well! Let’s see the next question."},
+  {w:"Well done!", e:"🏆", m:"used to praise", s:"Well done! Your grammar is improving."},
+  {w:"Whew!",   e:"😮‍💨", m:"used to show relief/tiredness", s:"Whew! That was a long walk."},
+  {w:"Whoa!",   e:"😲", m:"used to show surprise or to stop someone", s:"Whoa! Slow down."},
+  {w:"Wow!",    e:"🤩", m:"used to show amazement", s:"Wow! Your score is excellent."},
+  {w:"Yay!",    e:"🎉", m:"used to show happiness", s:"Yay! I passed the test."},
+  {w:"Yikes!",  e:"😨", m:"used to show fear or worry", s:"Yikes! That looks dangerous."},
+  {w:"Yes!",    e:"✅", m:"used to show agreement or joy", s:"Yes! I got it right."},
+  {w:"Yo!",     e:"👋", m:"used as an informal greeting", s:"Yo! How’s it going?"},
+  {w:"Yuck!",   e:"🤢", m:"used to show disgust", s:"Yuck! This smells bad."},
+
+  // Extra common ones (to make the list more complete/practical)
+  {w:"Pardon!", e:"🙇", m:"used to apologize or ask to repeat", s:"Pardon! Could you repeat that?"},
+  {w:"Sorry!",  e:"🙏", m:"used to apologize", s:"Sorry! I came late."},
+  {w:"Congrats!", e:"🎉", m:"used to congratulate", s:"Congrats! You won first prize."},
+  {w:"Hallelujah!", e:"🙌", m:"used to express joy/thanks", s:"Hallelujah! The problem is solved."},
+  {w:"Grr!",    e:"😠", m:"used to show anger", s:"Grr! That’s frustrating."},
+  {w:"Ahem!",   e:"😶", m:"used to get attention or clear throat", s:"Ahem! May I speak now?"},
+  {w:"Hmph!",   e:"😤", m:"used to show annoyance", s:"Hmph! I don’t agree."},
+  {w:"Ta!",     e:"👋", m:"used to say thanks (informal, British)", s:"Ta! That was helpful."},
+  {w:"Yippee!", e:"🥳", m:"used to show joy", s:"Yippee! Holiday starts tomorrow."},
+  {w:"Eww!",    e:"🤢", m:"used to show disgust", s:"Eww! Don’t touch that."}
+];
+
+/* ========= PAGINATION ========= */
+const perPage = 4;
+let page = 1;
+const totalPages = Math.ceil(items.length / perPage);
+
+const grid = document.getElementById("grid");
+const pageInfo = document.getElementById("pageInfo");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const pageSelect = document.getElementById("pageSelect");
+
+function initPageSelect(){
+  pageSelect.innerHTML = "";
+  for(let i=1;i<=totalPages;i++){
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `Page ${i} / ${totalPages}`;
+    pageSelect.appendChild(opt);
+  }
+  pageSelect.value = String(page);
+}
+
+function render(){
+  stopSpeech();
+  const start = (page-1)*perPage;
+  const slice = items.slice(start, start+perPage);
+
+  grid.innerHTML = "";
+  slice.forEach((it, idx) => {
+    const num = start + idx + 1;
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+      <div class="headRow">
+        <div class="word">${it.w}</div>
+        <div class="chip">#${num}</div>
+      </div>
+
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <div class="emoji" title="Emoji image">${it.e || "💬"}</div>
+        <div style="flex:1;">
+          <div class="meaning"><b>Meaning:</b> ${it.m}</div>
+          <p class="example"><b>Sentence:</b> ${it.s}</p>
+        </div>
+      </div>
+
+      <div class="audioRow">
+        <button class="playBtn" type="button">🔊 Play</button>
+        <button class="stopBtn" type="button">⏹ Stop</button>
+        <span class="hint">Pronounces: “${it.w.replace(/!/g,"") }”</span>
+      </div>
+    `;
+
+    const playBtn = card.querySelector(".playBtn");
+    const stopBtn = card.querySelector(".stopBtn");
+
+    // Speak without punctuation like "!"
+    const speakText = it.w.replace(/[!?.…]+/g,"").trim();
+
+    playBtn.addEventListener("click", () => speak(speakText));
+    stopBtn.addEventListener("click", stopSpeech);
+
+    grid.appendChild(card);
+  });
+
+  pageInfo.textContent = `Page ${page} / ${totalPages}`;
+  prevBtn.disabled = (page === 1);
+  nextBtn.disabled = (page === totalPages);
+  pageSelect.value = String(page);
+}
+
+prevBtn.addEventListener("click", () => { if(page>1){ page--; render(); }});
+nextBtn.addEventListener("click", () => { if(page<totalPages){ page++; render(); }});
+pageSelect.addEventListener("change", (e) => { page = Number(e.target.value); render(); });
+
+initPageSelect();
+render();
+</script>
+</body>
+</html>
